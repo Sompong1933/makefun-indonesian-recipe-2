@@ -1,5 +1,6 @@
 // main.ts — writes the Soto Lamongan recipe to /output/entry.txt.
 // Entry for make.fun bounty "One Perfect Dish: The Indonesian Recipe Bounty".
+// Gate: /output/entry.txt must be 1-1000 UTF-8 characters, not only white space.
 // Run with Node 22: `node main.ts`
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -24,5 +25,6 @@ if (steps.length < 3) {
 }
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", text, "utf8");
-console.log(`Wrote /output/entry.txt (${chars} characters).`);
+const bytes = Buffer.byteLength(text, "utf8");
+console.log(`Wrote /output/entry.txt (${chars} characters, ${bytes} bytes).`);
 console.log(text);
