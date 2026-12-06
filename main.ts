@@ -26,5 +26,5 @@ if (steps.length < 3) {
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", text, "utf8");
 const bytes = Buffer.byteLength(text, "utf8");
-console.log(`Wrote /output/entry.txt (${chars} characters, ${bytes} bytes).`);
+console.log(`Wrote /output/entry.txt: ${chars} chars, ${bytes} bytes.`);
 console.log(text);
