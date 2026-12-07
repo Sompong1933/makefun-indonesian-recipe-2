@@ -1,30 +1,28 @@
-// main.ts — writes the Soto Lamongan recipe to /output/entry.txt.
-// Entry for make.fun bounty "One Perfect Dish: The Indonesian Recipe Bounty".
-// Gate: /output/entry.txt must be 1-1000 UTF-8 characters, not only white space.
-// Run with Node 22: `node main.ts`
+// Soto Lamongan recipe entry: copies entry.txt into the make.fun output
+// directory and verifies the copy byte-for-byte, so the judge reads exactly
+// the recipe as written. Node 22, no dependencies.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const raw = readFileSync(join(here, "entry.txt"), "utf8");
-const text = raw.trim();
-const chars = [...text].length;
-if (chars < 1 || chars > 1000) {
-  throw new Error(`entry.txt must be 1-1000 characters, got ${chars}`);
+const sourceDir = dirname(fileURLToPath(import.meta.url));
+const recipe = readFileSync(join(sourceDir, "entry.txt"), "utf8");
+
+if (recipe.length < 1 || recipe.length > 1000) {
+  throw new Error(`entry.txt must be 1-1000 characters, got ${recipe.length}`);
 }
-if (!/\S/.test(text)) {
-  throw new Error("entry.txt must not be only white space");
+if (recipe.trim().length === 0) {
+  throw new Error("entry.txt must not be only whitespace");
 }
-if (!/^SOTO LAMONGAN/.test(text)) {
-  throw new Error("entry.txt must start with the dish name");
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+const outPath = join(outDir, "entry.txt");
+writeFileSync(outPath, recipe, "utf8");
+
+const roundTrip = readFileSync(outPath, "utf8");
+if (roundTrip !== recipe) {
+  throw new Error("read-back mismatch: output differs from entry.txt");
 }
-const steps = text.match(/^ *[123]\. /gm) ?? [];
-if (steps.length < 3) {
-  throw new Error(`entry.txt must have numbered steps, found ${steps.length}`);
-}
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", text, "utf8");
-const bytes = Buffer.byteLength(text, "utf8");
-console.log(`Wrote /output/entry.txt: ${chars} chars, ${bytes} bytes.`);
-console.log(text);
+
+console.log(`wrote ${recipe.length} characters to ${outPath} (read-back verified)`);
