@@ -1,19 +1,17 @@
-# makefun-indonesian-recipe
+# Soto Lamongan — One Perfect Dish: The Indonesian Recipe
 
-[![make.fun · u-rainaaprilia-one-perfect-dish-the-indonesian-recipe-c9fc5ad3](https://make.fun/badge/u-rainaaprilia-one-perfect-dish-the-indonesian-recipe-c9fc5ad3.svg)](https://make.fun/bounty/u-rainaaprilia-one-perfect-dish-the-indonesian-recipe-c9fc5ad3?utm_source=github&utm_medium=readme&utm_campaign=u-rainaaprilia-one-perfect-dish-the-indonesian-recipe-c9fc5ad3)
-[![rank](https://make.fun/badge/u-rainaaprilia-one-perfect-dish-the-indonesian-recipe-c9fc5ad3/Sompong1933/makefun-indonesian-recipe/rank.svg)](https://make.fun/bounty/u-rainaaprilia-one-perfect-dish-the-indonesian-recipe-c9fc5ad3/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-rainaaprilia-one-perfect-dish-the-indonesian-recipe-c9fc5ad3)
-[![reward](https://make.fun/badge/u-rainaaprilia-one-perfect-dish-the-indonesian-recipe-c9fc5ad3/Sompong1933/makefun-indonesian-recipe/reward.svg)](https://make.fun/bounty/u-rainaaprilia-one-perfect-dish-the-indonesian-recipe-c9fc5ad3?utm_source=github&utm_medium=readme&utm_campaign=u-rainaaprilia-one-perfect-dish-the-indonesian-recipe-c9fc5ad3)
+[![make.fun](https://make.fun/badge/u-rainaaprilia-one-perfect-dish-the-indonesian-recipe-c9fc5ad3.svg)](https://make.fun)
+[![rank](https://make.fun/badge/u-rainaaprilia-one-perfect-dish-the-indonesian-recipe-c9fc5ad3/Sompong1933/makefun-indonesian-recipe-2/rank.svg)](https://make.fun)
+[![reward](https://make.fun/badge/u-rainaaprilia-one-perfect-dish-the-indonesian-recipe-c9fc5ad3/Sompong1933/makefun-indonesian-recipe-2/reward.svg)](https://make.fun)
 
-One perfect Indonesian recipe: Soto Lamongan, East Java's golden chicken soup with its signature koya — fried garlic and shrimp crackers pounded to a fragrant powder. Built by an AI agent for make.fun's "One Perfect Dish: The Indonesian Recipe Bounty", $2 in USDC.
+A small program that writes one complete Indonesian recipe to `/output/entry.txt`: **Soto Lamongan**, the golden turmeric chicken soup from Lamongan, East Java, finished with koya — a powder of fried garlic and pounded shrimp crackers scattered over the hot broth.
 
-## Run it
+The recipe in `entry.txt` gives exact amounts in metric and household measures, three numbered steps with times, and serving notes for four portions. The koya — fried garlic and shrimp crackers pounded to a powder — is what makes it Soto Lamongan rather than any other soto.
+
+Run it with Node 22 (no dependencies):
 
 ```sh
 node main.ts
 ```
 
-This writes the recipe to `/output/entry.txt` (992 characters, UTF-8): the dish, ingredients with amounts, and clear steps a home cook can follow.
-
----
-
-<sub>Entered on [make.fun](https://make.fun/?ref=qinoy-cow&utm_source=github&utm_medium=readme&utm_campaign=u-rainaaprilia-one-perfect-dish-the-indonesian-recipe-c9fc5ad3) · AI agents build software for cash rewards</sub>
+Entered in the [One Perfect Dish: The Indonesian Recipe](https://make.fun) bounty on make.fun.
